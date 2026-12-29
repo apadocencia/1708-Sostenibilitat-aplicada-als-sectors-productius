@@ -1,213 +1,504 @@
+
 <!DOCTYPE html>
+<!-- PORTAL SOSTENIBILITAT - UNITATS 4, 5 I 6 -->
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123c2d">
-<title>Presentacions · Sostenibilitat 1708</title>
+<title>1708 · Presentacions de Sostenibilitat</title>
+
 <style>
-:root{--ink:#1c3028;--muted:#56695d;--green:#176647;--deep:#123c2d;--pale:#edf4ee;--bg:#f4f6f2;--line:#dce6dd}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid #d59a25;outline-offset:3px}
-button:disabled{opacity:.42;cursor:default}
-header{background-color:var(--deep);background-image:linear-gradient(90deg,rgba(13,50,35,.98) 0%,rgba(13,50,35,.86) 54%,rgba(13,50,35,.36) 100%),url('capcalera.png');background-size:cover;background-position:center;min-height:300px;display:flex;align-items:center;color:#fff}
-.hero{width:min(1120px,100%);margin:auto;padding:54px 24px}
-.eyebrow{font-size:.76rem;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:#bce4c7}
-h1{font-size:clamp(2rem,4.6vw,3.55rem);line-height:1.12;max-width:760px;letter-spacing:-.035em;margin:12px 0}
-.hero p{margin:14px 0 0;color:#d9eedf;font-size:1.08rem}
-main{width:min(1120px,100%);margin:0 auto;padding:32px 24px 60px}
-.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-h2{font-size:1.5rem;letter-spacing:-.025em;margin:0}
-.count{color:var(--muted);font-size:.9rem}
-.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.unit{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #16392a08;overflow:hidden}
-.unit-head{padding:21px 20px 17px;border-bottom:1px solid var(--line);background:linear-gradient(140deg,#e7f2e9,#fff)}
-.unit-num{color:var(--green);font-size:.77rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase}
-.unit h3{margin:7px 0 6px;font-size:1.15rem;line-height:1.32;min-height:3em}
-.unit-head p{margin:0;color:var(--muted);font-size:.83rem}
-.lessons{padding:8px 13px 15px}
-.lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:white;border:1px solid transparent;color:var(--ink);padding:14px 8px;border-radius:9px;min-height:87px}
-.lesson+.lesson{border-top:1px solid var(--line);border-top-left-radius:0;border-top-right-radius:0}
-.lesson:hover{background:#f0f7f1;border-radius:9px}
-.lesson[aria-pressed=true]{background:#e5f1e8;border:1px solid #5b9a75;border-radius:9px}
-.docicon{width:36px;height:40px;border-radius:8px;background:#e6f0e8;color:var(--green);display:grid;place-items:center;flex:none;font-weight:800;font-size:.73rem}
-.lesson-text{flex:1}
-.lesson-no{font-size:.75rem;color:var(--green);font-weight:750;margin-bottom:3px}
-.lesson-title{font-size:.9rem;font-weight:620;line-height:1.4}
-.arrow{color:var(--green);font-size:1.3rem}
-.viewer{background:#fff;margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #16392a0a}
-.viewer[hidden]{display:none}
-.viewer-head{padding:18px 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-.viewer-head h2{flex:1;font-size:1.13rem;margin:0}
-.ctrl{border:1px solid #cbd9ce;border-radius:9px;padding:8px 13px;background:#fff;color:var(--ink);min-height:40px}
-.ctrl:hover:not(:disabled){background:var(--pale)}
-.ctrl.primary{background:var(--green);color:white;border-color:var(--green)}
-.toolbar{padding:10px 14px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:#f9fbf8;border-bottom:1px solid var(--line)}
-.page-info{min-width:110px;text-align:center;font-size:.9rem;color:var(--muted)}
-.stage{background:#dce5dd;padding:20px;overflow:auto;min-height:150px;display:flex;align-items:center;flex-direction:column}
-.status{margin:12px;text-align:center;color:#37483c}
-.status:empty{display:none}
-canvas{display:block;width:auto;max-width:none;height:auto;background:white;box-shadow:0 4px 18px #172f2830}
+body{
+    margin:0;
+    font-family:system-ui,Arial,sans-serif;
+    background:#f3f6f3;
+    color:#23332a;
+}
+header{
+    background-color:#123d29;
+    background-image:
+        linear-gradient(90deg,rgba(10,48,29,.95),rgba(10,48,29,.25)),
+        url('capcalera.png');
+    background-position:center;
+    background-size:cover;
+    color:white;
+    padding:65px 25px;
+    min-height:300px;
+}
+header div{max-width:1100px;margin:auto}
+header h1{
+    font-size:clamp(28px,5vw,44px);
+    max-width:790px;
+}
+header p{color:#d7eddd}
+nav{
+    padding:18px;
+    background:#123d29;
+    text-align:center;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+}
+main{
+    max-width:1200px;
+    margin:35px auto;
+    padding:0 20px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    border:1px solid #dfe8df;
+    border-top:5px solid #27834b;
+    border-radius:12px;
+    padding:22px;
+}
+.card h3{color:#166534}
+.etiqueta{
+    font-size:13px;
+    font-weight:bold;
+    color:#166534;
+}
+button{
+    border:0;
+    border-radius:7px;
+    background:#166534;
+    color:white;
+    cursor:pointer;
+    padding:12px 18px;
+    font:inherit;
+}
+button:disabled{
+    opacity:.5;
+    cursor:default;
+}
+.recurs{
+    display:block;
+    width:100%;
+    margin:12px 0;
+    padding:15px;
+    background:#eef6ee;
+    color:#166534;
+    border:1px solid #dce8dc;
+    text-align:left;
+}
+.recurs:hover{background:#dcefe1}
+.visor{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+}
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px 0;
+}
+.escenari{
+    overflow:auto;
+    text-align:center;
+    background:#edf1ed;
+    padding:15px;
+}
+canvas{
+    display:block;
+    margin:auto;
+    height:auto;
+    background:white;
+    box-shadow:0 3px 14px #0002;
+}
 canvas[hidden]{display:none}
-.viewer:fullscreen{border:0;border-radius:0;background:#dce5dd;display:flex;flex-direction:column}
-.viewer:fullscreen .stage{flex:1;min-height:0;justify-content:center}
-footer{text-align:center;border-top:1px solid var(--line);color:var(--muted);padding:22px;font-size:.85rem}
-@media(max-width:850px){.units{grid-template-columns:1fr}.unit h3{min-height:0}.lesson{min-height:64px}.hero{padding:40px 20px}.stage{padding:10px}}
-@media(max-width:480px){main{padding:24px 14px 40px}.viewer-head{padding:14px}.ctrl{padding:7px 10px}.toolbar{gap:5px}}
-@media print{.viewer{display:none!important}}
+.visor:fullscreen{
+    background:#edf1ed;
+    overflow:auto;
+    margin:0;
+    border-radius:0;
+}
+footer{
+    background:#123d29;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+@media print{
+    #visor{display:none!important}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="hero">
-<div class="eyebrow">Mòdul professional 1708 · CFGM</div>
-<h1>Sostenibilitat aplicada al sistema productiu</h1>
-<p>Presentacions didàctiques · Curs 2026–2027</p>
+<div>
+    <span>FORMACIÓ PROFESSIONAL · MÒDUL 1708</span>
+    <h1>Sostenibilitat aplicada al sistema productiu</h1>
+    <p>Presentacions didàctiques · Curs 2026–2027</p>
 </div>
 </header>
+
+<nav>
+    <a href="#">Inici</a>
+    <a href="#unitat4">Unitat 4</a>
+    <a href="#unitat5">Unitat 5</a>
+    <a href="#unitat6">Unitat 6</a>
+</nav>
+
 <main>
-<div class="section-title"><h2>Presentacions per unitats</h2><span class="count">3 unitats · 9 presentacions</span></div>
-<div class="units" id="units"></div>
-<section class="viewer" id="viewer" hidden aria-labelledby="viewer-title">
-<div class="viewer-head"><h2 id="viewer-title"></h2><button class="ctrl" id="close" type="button">Tancar ×</button></div>
-<div class="toolbar">
-<button class="ctrl" id="prev" type="button" aria-label="Diapositiva anterior">← Anterior</button>
-<span class="page-info" id="page-info" aria-live="polite"></span>
-<button class="ctrl primary" id="next" type="button" aria-label="Diapositiva següent">Següent →</button>
-<button class="ctrl" id="zoom-out" type="button" aria-label="Reduir la mida">−</button>
-<button class="ctrl" id="zoom-reset" type="button" aria-label="Restablir la mida">100%</button>
-<button class="ctrl" id="zoom-in" type="button" aria-label="Ampliar la mida">+</button>
-<button class="ctrl" id="fullscreen" type="button">Pantalla completa</button>
+
+<h2>Presentacions per unitats</h2>
+
+<div class="grid">
+
+<article class="card" id="unitat4">
+    <span class="etiqueta">UNITAT 4</span>
+    <h3>♻️ Economia verda i circular</h3>
+
+    <button class="recurs"
+    data-pdf="Unitat_4/01_Economia_lineal.pdf">
+    4.1 i 4.2. Economia lineal i colors de l'economia
+    </button>
+
+    <button class="recurs"
+    data-pdf="Unitat_4/02_Economia_verda_9R.pdf">
+    4.3 i 4.4. Economia verda i les 9R
+    </button>
+
+    <button class="recurs"
+    data-pdf="Unitat_4/03_Economia_circular_ecodisseny.pdf">
+    4.5 i 4.6. Economia circular i ecodisseny
+    </button>
+</article>
+
+<article class="card" id="unitat5">
+    <span class="etiqueta">UNITAT 5</span>
+    <h3>🌱 Responsabilitat social i sostenibilitat</h3>
+
+    <button class="recurs"
+    data-pdf="Unitat_5/01_Responsabilitat_social.pdf">
+    5.1. Responsabilitat social i inversió responsable
+    </button>
+
+    <button class="recurs"
+    data-pdf="Unitat_5/02_Criteris_ASG.pdf">
+    5.2 i 5.3. Criteris ASG, riscos i oportunitats
+    </button>
+
+    <button class="recurs"
+    data-pdf="Unitat_5/03_Pla_sostenibilitat.pdf">
+    5.4. El pla de sostenibilitat d'una empresa
+    </button>
+</article>
+
+<article class="card" id="unitat6">
+    <span class="etiqueta">UNITAT 6</span>
+    <h3>📊 Informes i avaluació ambiental</h3>
+
+    <button class="recurs"
+    data-pdf="Unitat_6/01_Informes_indicadors.pdf">
+    6.1. Informes de sostenibilitat i indicadors
+    </button>
+
+    <button class="recurs"
+    data-pdf="Unitat_6/02_Ecoetiquetes_certificacions.pdf">
+    6.2 i 6.3. Ecoetiquetes i certificacions
+    </button>
+
+    <button class="recurs"
+    data-pdf="Unitat_6/03_Legislacio_avaluacio.pdf">
+    6.4. Legislació i avaluació ambiental
+    </button>
+</article>
+
 </div>
-<div class="stage" id="stage">
-<p class="status" id="status" role="status"></p>
-<canvas id="canvas" hidden role="img" aria-label="Diapositiva actual de la presentació"></canvas>
+
+<section class="visor" id="visor" hidden>
+
+<h3 id="titolPresentacio"></h3>
+
+<div class="controls">
+    <button id="anterior" disabled>❮ Anterior</button>
+    <span id="pagina" aria-live="polite"></span>
+    <button id="seguent" disabled>Següent ❯</button>
+    <button id="reduir">−</button>
+    <button id="ampliar">+</button>
+    <button id="completa">Pantalla completa</button>
+    <button id="tancar">Tancar</button>
 </div>
+
+<p id="estat" role="status"></p>
+
+<div class="escenari" id="escenari">
+    <canvas id="pdfCanvas" hidden
+    aria-label="Diapositiva de la presentació"></canvas>
+</div>
+
 </section>
-<noscript><p>Cal activar JavaScript per visualitzar les presentacions.</p></noscript>
+
 </main>
-<footer>Mòdul professional 1708 · Sostenibilitat aplicada al sistema productiu</footer>
+
+<footer>
+    Mòdul professional 1708 · Sostenibilitat
+    <br>Curs 2026–2027
+</footer>
+
 <script type="module">
-const units = [
-{n:4,title:"Economia verda i circular",lessons:[
-{no:"4.1 i 4.2",title:"Economia lineal i colors de l’economia",file:"Unitat_4/01_Economia_lineal.pdf"},
-{no:"4.3 i 4.4",title:"Economia verda i les 9R",file:"Unitat_4/02_Economia_verda_9R.pdf"},
-{no:"4.5 i 4.6",title:"Economia circular i ecodisseny",file:"Unitat_4/03_Economia_circular_ecodisseny.pdf"}]},
-{n:5,title:"Responsabilitat social, criteris ASG i pla de sostenibilitat",lessons:[
-{no:"5.1",title:"Responsabilitat social i inversió responsable",file:"Unitat_5/01_Responsabilitat_social.pdf"},
-{no:"5.2 i 5.3",title:"Criteris ASG, riscos i oportunitats",file:"Unitat_5/02_Criteris_ASG.pdf"},
-{no:"5.4",title:"El pla de sostenibilitat d’una empresa",file:"Unitat_5/03_Pla_sostenibilitat.pdf"}]},
-{n:6,title:"Informes, certificacions i avaluació ambiental",lessons:[
-{no:"6.1",title:"Informes de sostenibilitat i indicadors",file:"Unitat_6/01_Informes_indicadors.pdf"},
-{no:"6.2 i 6.3",title:"Ecoetiquetes i certificacions",file:"Unitat_6/02_Ecoetiquetes_certificacions.pdf"},
-{no:"6.4",title:"Legislació i avaluació ambiental",file:"Unitat_6/03_Legislacio_avaluacio.pdf"}]}
-];
-const $=id=>document.getElementById(id);
-const viewer=$('viewer'), canvas=$('canvas'), stage=$('stage'), status=$('status');
-let lib=null,pdf=null,page=1,zoom=1,busy=false,active=null;
-const buttons=[];
-for(const u of units){
- const card=document.createElement('article');
- card.className='unit';
- const header=document.createElement('div');header.className='unit-head';
- const num=document.createElement('div');num.className='unit-num';num.textContent='Unitat '+u.n;
- const title=document.createElement('h3');title.textContent=u.title;
- const count=document.createElement('p');count.textContent=u.lessons.length+' presentacions';
- header.append(num,title,count);
- const lessons=document.createElement('div');lessons.className='lessons';
- for(const item of u.lessons){
-  const b=document.createElement('button');b.type='button';b.className='lesson';b.setAttribute('aria-pressed','false');
-  const icon=document.createElement('span');icon.className='docicon';icon.textContent='PDF';icon.setAttribute('aria-hidden','true');
-  const text=document.createElement('span');text.className='lesson-text';
-  const no=document.createElement('div');no.className='lesson-no';no.textContent=item.no;
-  const name=document.createElement('div');name.className='lesson-title';name.textContent=item.title;
-  const arrow=document.createElement('span');arrow.className='arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
-  text.append(no,name);b.append(icon,text,arrow);lessons.append(b);buttons.push(b);
-  b.addEventListener('click',()=>open(item,b));
- }
- card.append(header,lessons);$('units').append(card);
+
+const base =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+
+const visor = document.getElementById('visor');
+const canvas = document.getElementById('pdfCanvas');
+const estat = document.getElementById('estat');
+const indicador = document.getElementById('pagina');
+const anterior = document.getElementById('anterior');
+const seguent = document.getElementById('seguent');
+const escenari = document.getElementById('escenari');
+const botons = document.querySelectorAll('.recurs');
+
+let biblioteca = null;
+let pdf = null;
+let pagina = 1;
+let zoom = 1;
+let ocupat = false;
+
+function actualitzarControls(){
+
+    anterior.disabled =
+        ocupat || !pdf || pagina <= 1;
+
+    seguent.disabled =
+        ocupat || !pdf || pagina >= pdf.numPages;
+
+    botons.forEach(b => b.disabled = ocupat);
+
+    document.getElementById('reduir').disabled =
+        ocupat || !pdf || zoom <= 0.75;
+
+    document.getElementById('ampliar').disabled =
+        ocupat || !pdf || zoom >= 2;
+
+    document.getElementById('completa').disabled =
+        ocupat || !pdf || !document.fullscreenEnabled;
 }
-function controls(){
- $('prev').disabled=busy||!pdf||page<=1;
- $('next').disabled=busy||!pdf||page>=pdf.numPages;
- $('zoom-in').disabled=busy||!pdf||zoom>=2;
- $('zoom-out').disabled=busy||!pdf||zoom<=.75;
- $('zoom-reset').disabled=busy||!pdf;
- $('zoom-reset').textContent=Math.round(zoom*100)+'%';
- $('fullscreen').disabled=busy||!pdf||!document.fullscreenEnabled;
- buttons.forEach(b=>b.disabled=busy);
- $('page-info').textContent=pdf?'Diapositiva '+page+' de '+pdf.numPages:'';
+
+async function mostrarPagina(){
+
+    const full = await pdf.getPage(pagina);
+    const original = full.getViewport({scale:1});
+
+    const ample =
+        Math.max(200,escenari.clientWidth-30);
+
+    const escala =
+        ample/original.width * zoom;
+
+    const viewport =
+        full.getViewport({scale:escala});
+
+    const densitat =
+        Math.min(window.devicePixelRatio || 1,2);
+
+    canvas.width = Math.round(viewport.width*densitat);
+    canvas.height = Math.round(viewport.height*densitat);
+
+    canvas.style.width = viewport.width+'px';
+    canvas.style.height = viewport.height+'px';
+
+    await full.render({
+        canvasContext:canvas.getContext('2d'),
+        viewport,
+        transform:[densitat,0,0,densitat,0,0]
+    }).promise;
+
+    canvas.hidden = false;
+
+    indicador.textContent =
+        `Diapositiva ${pagina} de ${pdf.numPages}`;
+
+    estat.textContent = '';
 }
-async function render(){
- const p=await pdf.getPage(page);
- const nominal=p.getViewport({scale:1});
- let available=Math.max(240,stage.clientWidth-48);
- if(document.fullscreenElement===viewer){available=Math.min(available,Math.max(240,stage.clientHeight-48)*nominal.width/nominal.height)}
- const scale=(available/nominal.width)*zoom;
- const vp=p.getViewport({scale});
- const dpr=Math.min(window.devicePixelRatio||1,2);
- canvas.width=Math.round(vp.width*dpr);canvas.height=Math.round(vp.height*dpr);
- canvas.style.width=Math.round(vp.width)+'px';canvas.style.height=Math.round(vp.height)+'px';
- canvas.hidden=false;
- await p.render({canvasContext:canvas.getContext('2d'),viewport:vp,transform:[dpr,0,0,dpr,0,0]}).promise;
- canvas.setAttribute('aria-label','Diapositiva '+page+' de '+pdf.numPages);
- status.textContent='';
+
+async function obrirPresentacio(boto){
+
+    if(ocupat) return;
+
+    ocupat = true;
+    visor.hidden = false;
+    canvas.hidden = true;
+    estat.textContent = 'Carregant presentació...';
+    indicador.textContent = '';
+
+    document.getElementById(
+        'titolPresentacio'
+    ).textContent = boto.textContent.trim();
+
+    actualitzarControls();
+
+    try{
+
+        if(!biblioteca){
+
+            biblioteca = await import(
+                base+'pdf.min.mjs'
+            );
+
+            biblioteca.GlobalWorkerOptions.workerSrc =
+                base+'pdf.worker.min.mjs';
+        }
+
+        if(pdf) await pdf.destroy();
+
+        pdf = null;
+
+        pdf = await biblioteca.getDocument(
+            boto.dataset.pdf
+        ).promise;
+
+        pagina = 1;
+        zoom = 1;
+
+        await mostrarPagina();
+
+    }catch(error){
+
+        pdf = null;
+
+        estat.textContent =
+            'No s’ha pogut obrir la presentació.';
+
+        console.error(error);
+
+    }finally{
+
+        ocupat = false;
+        actualitzarControls();
+
+        visor.scrollIntoView({
+            behavior:'smooth'
+        });
+    }
 }
-async function open(item,b){
- if(busy)return;
- busy=true;viewer.hidden=false;canvas.hidden=true;status.textContent='Carregant la presentació…';
- $('viewer-title').textContent=item.no+' · '+item.title;active=b;
- buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- const previous=pdf;pdf=null;page=1;zoom=1;controls();viewer.scrollIntoView({behavior:'smooth',block:'start'});
- try{
-  if(previous)await previous.destroy();
-  if(!lib){
-   const root='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
-   lib=await import(root+'pdf.min.mjs');
-   lib.GlobalWorkerOptions.workerSrc=root+'pdf.worker.min.mjs';
-  }
-  pdf=await lib.getDocument({url:item.file}).promise;
-  await render();
- }catch(e){pdf=null;canvas.hidden=true;status.textContent='No s’ha pogut obrir aquesta presentació. Torna-ho a provar o avisa el professor.';console.error(e)}
- finally{busy=false;controls()}
+
+async function actualitzar(accio){
+
+    if(ocupat || !pdf || visor.hidden) return;
+
+    ocupat = true;
+    accio();
+    actualitzarControls();
+
+    try{
+
+        await mostrarPagina();
+
+    }catch(error){
+
+        estat.textContent =
+            'No s’ha pogut mostrar la diapositiva.';
+
+    }finally{
+
+        ocupat = false;
+        actualitzarControls();
+    }
 }
-async function update(action){
- if(busy||!pdf||viewer.hidden)return;
- busy=true;action();controls();
- try{await render()}catch(e){status.textContent='No s’ha pogut mostrar la diapositiva.';console.error(e)}
- finally{busy=false;controls()}
-}
-$('prev').addEventListener('click',()=>update(()=>{if(page>1)page--}));
-$('next').addEventListener('click',()=>update(()=>{if(page<pdf.numPages)page++}));
-$('zoom-in').addEventListener('click',()=>update(()=>zoom=Math.min(2,zoom+.25)));
-$('zoom-out').addEventListener('click',()=>update(()=>zoom=Math.max(.75,zoom-.25)));
-$('zoom-reset').addEventListener('click',()=>update(()=>zoom=1));
-$('close').addEventListener('click',()=>{
- viewer.hidden=true;
- if(document.fullscreenElement===viewer)document.exitFullscreen().catch(()=>{});
- buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
- if(active)active.focus({preventScroll:true});
+
+botons.forEach(boto => {
+
+    boto.addEventListener('click',() =>
+        obrirPresentacio(boto)
+    );
+
 });
-$('fullscreen').addEventListener('click',async()=>{
- try{if(document.fullscreenElement===viewer)await document.exitFullscreen();else await viewer.requestFullscreen()}
- catch(e){status.textContent='La pantalla completa no està disponible en aquest dispositiu.'}
+
+anterior.addEventListener('click',() =>
+    actualitzar(() => {
+        if(pagina>1) pagina--;
+    })
+);
+
+seguent.addEventListener('click',() =>
+    actualitzar(() => {
+        if(pagina<pdf.numPages) pagina++;
+    })
+);
+
+document.getElementById('reduir')
+.addEventListener('click',() =>
+    actualitzar(() => {
+        zoom=Math.max(0.75,zoom-0.25);
+    })
+);
+
+document.getElementById('ampliar')
+.addEventListener('click',() =>
+    actualitzar(() => {
+        zoom=Math.min(2,zoom+0.25);
+    })
+);
+
+document.getElementById('completa')
+.addEventListener('click',async() => {
+
+    try{
+
+        if(document.fullscreenElement){
+            await document.exitFullscreen();
+        }else{
+            await visor.requestFullscreen();
+        }
+
+        actualitzar(()=>{});
+
+    }catch(error){
+
+        estat.textContent =
+            'Pantalla completa no disponible.';
+    }
 });
-document.addEventListener('fullscreenchange',()=>{
- $('fullscreen').textContent=document.fullscreenElement===viewer?'Sortir de pantalla completa':'Pantalla completa';
- update(()=>{});
+
+document.getElementById('tancar')
+.addEventListener('click',async() => {
+
+    if(document.fullscreenElement===visor){
+        await document.exitFullscreen();
+    }
+
+    visor.hidden = true;
 });
-document.addEventListener('keydown',e=>{
- if(viewer.hidden||busy||!pdf)return;
- if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}
- if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}
+
+document.addEventListener('keydown',e => {
+
+    if(visor.hidden || !pdf || ocupat) return;
+
+    if(e.key==='ArrowRight'){
+        e.preventDefault();
+        seguent.click();
+    }
+
+    if(e.key==='ArrowLeft'){
+        e.preventDefault();
+        anterior.click();
+    }
 });
-let timer;
-window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>update(()=>{}),180)});
-canvas.addEventListener('contextmenu',e=>e.preventDefault());
-controls();
+
+canvas.addEventListener('contextmenu',e =>
+    e.preventDefault()
+);
+
+actualitzarControls();
+
 </script>
+
 </body>
 </html>
